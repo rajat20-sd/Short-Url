@@ -1,4 +1,5 @@
 const User = require('../models/users');
+const {setUser, getUser} = require('../service/authentication');
 
 async function handleSignUp(req, res) {
     if (!req.body) return res.json({ error: 404, errorMessage: 'Body not Found'})
@@ -21,9 +22,11 @@ async function handleLogin(req, res) {
     if (!user) return res.json({ error: 404, errorMessage: 'Wrong Username or Password'});
 
     // return res.render("home");
+    const token = setUser(user);
     return res.json({
         success: true,
         user: user,
+        token: token,
     })
 }
 
