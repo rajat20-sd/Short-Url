@@ -26,7 +26,6 @@ async function generateNewShortUrl(req, res) {
         });
 
     } catch (error) {
-        console.error(error);
         return res.status(500).json({
             success: false,
             error: 'Internal Server Error'
@@ -36,7 +35,6 @@ async function generateNewShortUrl(req, res) {
 
 async function getUrlById(req, res) {
     const shortId = req.params.shortId;
-    console.log('shortId', shortId);
     const entry = await URL.findOneAndUpdate({
         shortId
     }, {
@@ -46,7 +44,6 @@ async function getUrlById(req, res) {
             },
         },
     });
-    console.log('entry', entry);
     res.redirect(entry.redirectUrl);
 }
 
